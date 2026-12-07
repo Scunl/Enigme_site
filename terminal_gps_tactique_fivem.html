@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --bg-base: #181818;
@@ -32,40 +34,63 @@
       margin: 0;
       min-height: 100vh;
       overflow-x: hidden;
-      background-image: 
+      background-image:
         radial-gradient(circle at 50% 0%, #242424 0%, #161616 75%);
     }
 
     .scanlines {
-      background: linear-gradient(
-        rgba(18, 16, 16, 0) 50%, 
-        rgba(0, 0, 0, 0.28) 50%
-      );
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+          rgba(0, 0, 0, 0.28) 50%);
       background-size: 100% 4px;
     }
 
     .tactical-grid {
       background-size: 32px 32px;
-      background-image: 
+      background-image:
         linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
     }
 
     @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      40% { transform: translateX(6px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      20% {
+        transform: translateX(-6px);
+      }
+
+      40% {
+        transform: translateX(6px);
+      }
+
+      60% {
+        transform: translateX(-4px);
+      }
+
+      80% {
+        transform: translateX(4px);
+      }
     }
 
     .animate-shake {
-      animation: shake 0.35s cubic-bezier(.36,.07,.19,.97) both;
+      animation: shake 0.35s cubic-bezier(.36, .07, .19, .97) both;
     }
 
     @keyframes pulse-reticle {
-      0%, 100% { opacity: 0.85; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.03); }
+
+      0%,
+      100% {
+        opacity: 0.85;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.03);
+      }
     }
 
     .reticle-pulse {
@@ -73,8 +98,15 @@
     }
 
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .reveal-panel {
@@ -82,11 +114,13 @@
     }
   </style>
 </head>
+
 <body class="tactical-grid flex items-center justify-center p-3 sm:p-6 select-none">
   <div class="scanlines fixed inset-0 pointer-events-none z-50"></div>
 
-  <main id="terminal-window" class="w-full max-w-2xl bg-[#1c1c1c]/95 border border-[#3a3a3a] rounded-md shadow-2xl overflow-hidden relative z-10 backdrop-blur-sm">
-    
+  <main id="terminal-window"
+    class="w-full max-w-2xl bg-[#1c1c1c]/95 border border-[#3a3a3a] rounded-md shadow-2xl overflow-hidden relative z-10 backdrop-blur-sm">
+
     <!-- Top HUD Bar -->
     <header class="flex items-center justify-between px-4 py-2.5 bg-[#151515] border-b border-[#333333] text-xs">
       <div class="flex items-center gap-2.5">
@@ -95,10 +129,7 @@
         <span class="hidden sm:inline text-[#4d4d4d]">|</span>
         <span id="connection-state" class="hidden sm:inline text-[#76b08a]">SIGNAL_CHIFFRÉ</span>
       </div>
-      <button 
-        id="abort-btn" 
-        type="button"
-        title="Interrompre la connexion"
+      <button id="abort-btn" type="button" title="Interrompre la connexion"
         class="px-2.5 py-1 text-[11px] uppercase tracking-wider text-[#8c8c8c] hover:text-white hover:bg-[#2a2a2a] border border-transparent hover:border-[#4d4d4d] rounded transition-colors cursor-pointer">
         [ESC] QUITTER
       </button>
@@ -131,17 +162,10 @@
           <div id="input-wrapper" class="flex flex-col sm:flex-row gap-2.5">
             <div class="relative flex-1">
               <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#76b08a] text-sm font-bold">&gt;</span>
-              <input 
-                id="answer-input" 
-                type="text" 
-                placeholder="Saisir la réponse..." 
-                spellcheck="false"
-                autofocus
-                class="w-full bg-[#131313] border border-[#3d3d3d] focus:border-[#76b08a] focus:outline-none rounded pl-8 pr-4 py-3 text-sm text-white placeholder-[#555555] tracking-wide transition-colors"
-              />
+              <input id="answer-input" type="text" placeholder="Saisir la réponse..." spellcheck="false" autofocus
+                class="w-full bg-[#131313] border border-[#3d3d3d] focus:border-[#76b08a] focus:outline-none rounded pl-8 pr-4 py-3 text-sm text-white placeholder-[#555555] tracking-wide transition-colors" />
             </div>
-            <button 
-              type="submit"
+            <button type="submit"
               class="px-5 py-3 bg-[#262626] hover:bg-[#76b08a] text-[#e5e5e5] hover:text-[#121212] border border-[#4d4d4d] hover:border-[#76b08a] rounded text-xs font-semibold uppercase tracking-widest transition-all cursor-pointer shrink-0">
               DÉCRYPTER
             </button>
@@ -150,7 +174,8 @@
 
         <!-- Feedback Status Line -->
         <div class="min-h-[1.25rem] flex items-center justify-between text-xs">
-          <p id="feedback-msg" class="text-[#c94a4a] font-medium tracking-wide opacity-0 transition-opacity duration-200">
+          <p id="feedback-msg"
+            class="text-[#c94a4a] font-medium tracking-wide opacity-0 transition-opacity duration-200">
             [ERREUR] CLÉ INVALIDE — ACCÈS REFUSÉ
           </p>
           <span id="attempt-counter" class="text-[#666666] text-[11px]">TENTATIVES : 0</span>
@@ -160,7 +185,8 @@
 
     <!-- Phase 2: Unlocked Map Coordinates -->
     <section id="result-section" class="hidden p-5 sm:p-7 space-y-5 reveal-panel">
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-[#76b08a]/10 border border-[#76b08a]/40 rounded px-3.5 py-2.5">
+      <div
+        class="flex flex-wrap items-center justify-between gap-2 bg-[#76b08a]/10 border border-[#76b08a]/40 rounded px-3.5 py-2.5">
         <div class="flex items-center gap-2.5 text-xs sm:text-sm text-[#76b08a] font-medium">
           <span>[OK] CLÉ VALIDÉE : ATOMIC</span>
         </div>
@@ -168,96 +194,103 @@
       </div>
 
       <!-- GTA V Radar Map Container -->
-      <div class="relative w-full aspect-[16/11] bg-[#1a1a1a] border border-[#454545] rounded overflow-hidden shadow-inner">
+      <div
+        class="relative w-full aspect-[16/11] bg-[#1a1a1a] border border-[#454545] rounded overflow-hidden shadow-inner">
         <!-- 
           To use your exact screenshot file, place it in the same folder and set src="carte.png".
           If the image file is absent, the faithful GTA V radar vector map below displays automatically.
         -->
-        <img 
-          id="custom-map-img"
-          src="carte.png" 
-          alt="Position GPS" 
-          onerror="this.style.display='none'"
-          class="absolute inset-0 w-full h-full object-cover z-20"
-        />
+        <img id="custom-map-img" src="carte.png" alt="Position GPS" onerror="this.style.display='none'"
+          class="absolute inset-0 w-full h-full object-cover z-20" />
 
         <!-- Default GTA V Vinewood Hills Dark Radar SVG -->
-        <svg viewBox="0 0 800 550" class="w-full h-full object-cover block bg-[#1a1a1a]" preserveAspectRatio="xMidYMid slice">
+        <svg viewBox="0 0 800 550" class="w-full h-full object-cover block bg-[#1a1a1a]"
+          preserveAspectRatio="xMidYMid slice">
           <!-- Subtle Terrain Contours -->
-          <path d="M135,130 C180,100 280,85 330,115 C370,140 310,175 260,170 C190,165 110,185 135,130 Z" fill="#212121" stroke="#333333" stroke-width="1.5"/>
-          <path d="M295,165 C330,210 385,220 430,245 C460,260 445,305 405,295" fill="none" stroke="#333333" stroke-width="1.5"/>
-          
+          <path d="M135,130 C180,100 280,85 330,115 C370,140 310,175 260,170 C190,165 110,185 135,130 Z" fill="#212121"
+            stroke="#333333" stroke-width="1.5" />
+          <path d="M295,165 C330,210 385,220 430,245 C460,260 445,305 405,295" fill="none" stroke="#333333"
+            stroke-width="1.5" />
+
           <!-- Vinewood Bowl Amphitheater Silhouette -->
-          <path d="M200,465 L265,435 L290,485 C265,505 225,500 200,465 Z" fill="#2b2b2b" stroke="#3d3d3d" stroke-width="1.5"/>
-          <polygon points="210,432 232,400 295,418 288,430 242,416 226,438" fill="none" stroke="#8c8c8c" stroke-width="4"/>
+          <path d="M200,465 L265,435 L290,485 C265,505 225,500 200,465 Z" fill="#2b2b2b" stroke="#3d3d3d"
+            stroke-width="1.5" />
+          <polygon points="210,432 232,400 295,418 288,430 242,416 226,438" fill="none" stroke="#8c8c8c"
+            stroke-width="4" />
 
           <!-- Secondary Winding Hill Roads -->
           <g fill="none" stroke="#8a8a8a" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M0,65 C45,130 65,210 60,295 C55,365 20,425 0,465" stroke-width="5"/>
-            <path d="M120,130 C105,180 140,215 165,245 C195,280 155,315 135,345" stroke-width="4"/>
-            <path d="M0,315 C45,285 95,245 125,295 C155,345 245,365 290,335 C330,305 320,255 375,260 C425,265 435,315 410,360 C385,405 425,435 455,395 C485,355 535,365 510,415 C485,465 445,505 420,550" stroke-width="5"/>
-            <path d="M445,0 C440,35 495,55 530,95 C565,135 515,175 535,215 C555,255 565,285 520,325 C475,365 455,425 430,485" stroke-width="4.5"/>
-            <path d="M580,0 C585,110 595,220 580,330 C565,420 510,485 455,550" stroke-width="4.5"/>
-            <path d="M295,425 C345,445 415,460 465,495 C500,520 525,538 545,550" stroke-width="4"/>
-            <path d="M165,550 C205,525 255,535 295,545 C340,555 385,515 380,465" stroke-width="4"/>
+            <path d="M0,65 C45,130 65,210 60,295 C55,365 20,425 0,465" stroke-width="5" />
+            <path d="M120,130 C105,180 140,215 165,245 C195,280 155,315 135,345" stroke-width="4" />
+            <path
+              d="M0,315 C45,285 95,245 125,295 C155,345 245,365 290,335 C330,305 320,255 375,260 C425,265 435,315 410,360 C385,405 425,435 455,395 C485,355 535,365 510,415 C485,465 445,505 420,550"
+              stroke-width="5" />
+            <path
+              d="M445,0 C440,35 495,55 530,95 C565,135 515,175 535,215 C555,255 565,285 520,325 C475,365 455,425 430,485"
+              stroke-width="4.5" />
+            <path d="M580,0 C585,110 595,220 580,330 C565,420 510,485 455,550" stroke-width="4.5" />
+            <path d="M295,425 C345,445 415,460 465,495 C500,520 525,538 545,550" stroke-width="4" />
+            <path d="M165,550 C205,525 255,535 295,545 C340,555 385,515 380,465" stroke-width="4" />
           </g>
 
           <!-- East Highway / Freeway -->
           <g fill="none" stroke="#9e9e9e" stroke-linecap="round">
-            <path d="M800,15 C775,180 740,310 645,410 C570,485 510,520 475,550" stroke-width="11"/>
-            <path d="M792,15 C767,180 732,310 637,410 C562,485 502,520 467,550" stroke-width="3" stroke="#1a1a1a"/>
+            <path d="M800,15 C775,180 740,310 645,410 C570,485 510,520 475,550" stroke-width="11" />
+            <path d="M792,15 C767,180 732,310 637,410 C562,485 502,520 467,550" stroke-width="3" stroke="#1a1a1a" />
           </g>
 
           <!-- Minor Building Footprints -->
           <g fill="#2d2d2d" stroke="#474747" stroke-width="1">
-            <rect x="590" y="175" width="42" height="65" rx="2"/>
-            <rect x="645" y="185" width="38" height="55" rx="2"/>
-            <rect x="255" y="125" width="12" height="8"/>
-            <rect x="285" y="128" width="14" height="8"/>
-            <rect x="308" y="124" width="10" height="7"/>
+            <rect x="590" y="175" width="42" height="65" rx="2" />
+            <rect x="645" y="185" width="38" height="55" rx="2" />
+            <rect x="255" y="125" width="12" height="8" />
+            <rect x="285" y="128" width="14" height="8" />
+            <rect x="308" y="124" width="10" height="7" />
           </g>
 
           <!-- Sage Green GTA Blip Arrows -->
           <g fill="#76b08a" stroke="#111111" stroke-width="1.5" stroke-linejoin="round">
-            <polygon points="22,95 14,113 22,109 30,113"/>
-            <polygon points="68,118 60,136 68,132 76,136"/>
-            <polygon points="42,162 34,180 42,176 50,180"/>
-            <polygon points="15,345 7,363 15,359 23,363"/>
-            <polygon points="270,422 262,440 270,436 278,440"/>
-            <polygon points="326,432 318,450 326,446 334,450"/>
-            <polygon points="312,452 304,470 312,466 320,470"/>
-            <polygon points="350,454 342,472 350,468 358,472"/>
-            <polygon points="402,530 394,548 402,544 410,548"/>
+            <polygon points="22,95 14,113 22,109 30,113" />
+            <polygon points="68,118 60,136 68,132 76,136" />
+            <polygon points="42,162 34,180 42,176 50,180" />
+            <polygon points="15,345 7,363 15,359 23,363" />
+            <polygon points="270,422 262,440 270,436 278,440" />
+            <polygon points="326,432 318,450 326,446 334,450" />
+            <polygon points="312,452 304,470 312,466 320,470" />
+            <polygon points="350,454 342,472 350,468 358,472" />
+            <polygon points="402,530 394,548 402,544 410,548" />
           </g>
 
           <!-- White Target Crosshair Reticle -->
           <defs>
             <linearGradient id="crossH" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-              <stop offset="45%" stop-color="#ffffff" stop-opacity="0.95"/>
-              <stop offset="55%" stop-color="#ffffff" stop-opacity="0.95"/>
-              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+              <stop offset="45%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="55%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
             </linearGradient>
             <linearGradient id="crossV" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-              <stop offset="45%" stop-color="#ffffff" stop-opacity="0.95"/>
-              <stop offset="55%" stop-color="#ffffff" stop-opacity="0.95"/>
-              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+              <stop offset="45%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="55%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
             </linearGradient>
           </defs>
           <g class="reticle-pulse" style="transform-origin: 390px 270px;">
-            <rect x="170" y="269" width="206" height="2" fill="url(#crossH)"/>
-            <rect x="404" y="269" width="206" height="2" fill="url(#crossH)"/>
-            <rect x="389" y="75" width="2" height="181" fill="url(#crossV)"/>
-            <rect x="389" y="284" width="2" height="181" fill="url(#crossV)"/>
+            <rect x="170" y="269" width="206" height="2" fill="url(#crossH)" />
+            <rect x="404" y="269" width="206" height="2" fill="url(#crossH)" />
+            <rect x="389" y="75" width="2" height="181" fill="url(#crossV)" />
+            <rect x="389" y="284" width="2" height="181" fill="url(#crossV)" />
           </g>
         </svg>
 
         <!-- HUD Overlay Badges on Map -->
-        <div class="absolute top-2.5 left-2.5 z-30 bg-[#141414]/85 border border-[#3a3a3a] px-2.5 py-1 rounded text-[11px] text-[#d4d4d4] backdrop-blur-xs">
+        <div
+          class="absolute top-2.5 left-2.5 z-30 bg-[#141414]/85 border border-[#3a3a3a] px-2.5 py-1 rounded text-[11px] text-[#d4d4d4] backdrop-blur-xs">
           SECTEUR : VINEWOOD HILLS
         </div>
-        <div class="absolute bottom-2.5 right-2.5 z-30 bg-[#141414]/85 border border-[#3a3a3a] px-2.5 py-1 rounded text-[11px] text-[#76b08a] backdrop-blur-xs">
+        <div
+          class="absolute bottom-2.5 right-2.5 z-30 bg-[#141414]/85 border border-[#3a3a3a] px-2.5 py-1 rounded text-[11px] text-[#76b08a] backdrop-blur-xs">
           GPS VERROUILLÉ
         </div>
       </div>
@@ -267,9 +300,7 @@
         <span class="text-xs text-[#8a8a8a]">
           Transmettez les données GPS pour fermer le terminal.
         </span>
-        <button 
-          id="complete-btn" 
-          type="button"
+        <button id="complete-btn" type="button"
           class="w-full sm:w-auto px-6 py-3 bg-[#76b08a] hover:bg-[#88c29c] text-[#121212] font-bold text-xs uppercase tracking-widest rounded shadow-lg transition-all cursor-pointer">
           VALIDER &amp; FERMER LE TERMINAL
         </button>
@@ -277,112 +308,112 @@
     </section>
 
     <!-- Footer Status -->
-    <footer class="px-4 py-2 bg-[#141414] border-t border-[#2b2b2b] flex items-center justify-between text-[10px] text-[#666666] uppercase tracking-wider">
+    <footer
+      class="px-4 py-2 bg-[#141414] border-t border-[#2b2b2b] flex items-center justify-between text-[10px] text-[#666666] uppercase tracking-wider">
       <span>SAT-LINK // LOS SANTOS</span>
       <span>SYS.VER 4.19</span>
     </footer>
   </main>
 
   <script>
-    const RIDDLE_STRING = "Gravé dans l'ombre mais offert aux regards, je poursuis ma course d'est en ouest. Qui suis-je ?";
-    const EXPECTED_ANSWER = "atomic";
+    // Replace with your Discord webhook URL
+    const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1579637248977010798/C30qcSHfexZajRcCyNxvcwHN2rf-mbvTuubJWXYhuV8d31TzWCpWPAY7KaLcx5cf9HUB';
 
-    const riddleTextEl = document.getElementById("riddle-text");
-    const decryptForm = document.getElementById("decrypt-form");
-    const answerInput = document.getElementById("answer-input");
-    const inputWrapper = document.getElementById("input-wrapper");
-    const feedbackMsg = document.getElementById("feedback-msg");
-    const attemptCounter = document.getElementById("attempt-counter");
-    const riddleSection = document.getElementById("riddle-section");
-    const resultSection = document.getElementById("result-section");
-    const connectionState = document.getElementById("connection-state");
-    const completeBtn = document.getElementById("complete-btn");
-    const abortBtn = document.getElementById("abort-btn");
+    const riddleText = "Gravé dans l'ombre mais offert aux regards, je poursuis ma course d'est en ouest. Qui suis-je ?";
+    const expectedAnswer = 'atomic';
 
-    let attempts = 0;
+    const riddleContainer = document.getElementById('riddle-text');
+    const form = document.getElementById('riddle-form');
+    const input = document.getElementById('answer-input');
+    const feedback = document.getElementById('feedback-msg');
+    const riddleView = document.getElementById('riddle-view');
+    const mapView = document.getElementById('map-view');
+    const abortBtn = document.getElementById('abort-btn');
+    const completeBtn = document.getElementById('complete-btn');
 
-    function typeRiddleText(text, element, speed = 22) {
-      let index = 0;
-      element.textContent = "";
-      const timer = setInterval(() => {
-        element.textContent += text.charAt(index);
-        index++;
-        if (index >= text.length) {
-          clearInterval(timer);
-        }
-      }, speed);
+    let charIndex = 0;
+
+    function typeRiddle() {
+      if (charIndex < riddleText.length) {
+        riddleContainer.textContent += riddleText.charAt(charIndex);
+        charIndex++;
+        setTimeout(typeRiddle, 24);
+      }
     }
 
-    function leaveIframe(isSuccess) {
-      fetch("https://external-iframe/leave", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
+    function closeIframe(isSuccess) {
+      fetch('https://external-iframe/leave', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ success: isSuccess })
-      }).catch(() => {});
+      }).catch(() => { });
     }
 
-    function triggerError() {
-      attempts++;
-      attemptCounter.textContent = `TENTATIVES : ${attempts}`;
-      feedbackMsg.classList.remove("opacity-0");
-      
-      inputWrapper.classList.remove("animate-shake");
-      void inputWrapper.offsetWidth;
-      inputWrapper.classList.add("animate-shake");
+    async function sendNotification() {
+      if (!DISCORD_WEBHOOK_URL || DISCORD_WEBHOOK_URL.includes('TON_URL')) return;
 
-      answerInput.classList.add("border-[#c94a4a]");
-      answerInput.value = "";
-      answerInput.focus();
-
-      setTimeout(() => {
-        answerInput.classList.remove("border-[#c94a4a]");
-      }, 1200);
+      try {
+        await fetch(DISCORD_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            content: "🚨 **Alerte Terminal** : Un joueur vient de résoudre l'énigme (`Atomic`) et d'extraire la position !"
+          })
+        });
+      } catch (e) { }
     }
 
-    function unlockTerminal() {
-      connectionState.textContent = "ACCÈS_AUTORISÉ";
-      riddleSection.classList.add("hidden");
-      resultSection.classList.remove("hidden");
-    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const userAnswer = input.value.trim().toLowerCase();
 
-    decryptForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const userGuess = answerInput.value.trim().toLowerCase();
+      if (!userAnswer) return;
 
-      if (!userGuess) {
-        answerInput.focus();
-        return;
-      }
+      if (userAnswer === expectedAnswer) {
+        feedback.textContent = '[ACCÈS AUTORISÉ] Déchiffrement des coordonnées GPS...';
+        feedback.className = 'text-xs text-[#76b08a] mt-2 font-mono';
+        input.disabled = true;
 
-      if (userGuess === EXPECTED_ANSWER) {
-        unlockTerminal();
+        setTimeout(() => {
+          riddleView.classList.add('hidden');
+          mapView.classList.remove('hidden');
+        }, 650);
       } else {
-        triggerError();
+        feedback.textContent = '[ERREUR] Clé invalide. Accès refusé.';
+        feedback.className = 'text-xs text-red-400 mt-2 font-mono';
+        input.value = '';
+        input.focus();
       }
     });
 
-    completeBtn.addEventListener("click", () => {
-      completeBtn.textContent = "TRANSMISSION EN COURS...";
+    completeBtn.addEventListener('click', async () => {
       completeBtn.disabled = true;
-      leaveIframe(true);
+      completeBtn.textContent = 'TRANSMISSION EN COURS...';
+
+      await sendNotification();
+      closeIframe(true);
     });
 
-    abortBtn.addEventListener("click", () => {
-      leaveIframe(false);
-    });
+    if (abortBtn) {
+      abortBtn.addEventListener('click', () => {
+        closeIframe(false);
+      });
+    }
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        leaveIframe(false);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeIframe(false);
       }
     });
 
-    window.addEventListener("DOMContentLoaded", () => {
-      typeRiddleText(RIDDLE_STRING, riddleTextEl);
-      answerInput.focus();
+    window.addEventListener('DOMContentLoaded', () => {
+      if (riddleContainer) {
+        riddleContainer.textContent = '';
+        typeRiddle();
+      }
+      if (input) input.focus();
     });
   </script>
 </body>
+
 </html>
